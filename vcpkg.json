@@ -1,0 +1,9 @@
+{
+  "name": "leafpdf",
+  "version-string": "0.7.0",
+  "dependencies": [
+    {
+      "name": "qpdf"
+    }
+  ]
+}
