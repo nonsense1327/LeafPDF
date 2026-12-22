@@ -5,7 +5,7 @@
 #include <filesystem>
 namespace {
 enum{ID_OPEN=1001,ID_DELETE,ID_ROTATE,ID_UP,ID_DOWN,ID_MERGE,ID_SAVE,ID_LIST};
-std::wstring Pick(HWND h,bool save){wchar_t p[32768]{};OPENFILENAMEW o{sizeof(o)};o.hwndOwner=h;o.lpstrFile=p;o.nMaxFile=32768;o.lpstrFilter=L"PDF files (*.pdf)\\0*.pdf\\0All files (*.*)\\0*.*\\0";o.nFilterIndex=1;o.Flags=OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR|(save?OFN_OVERWRITEPROMPT:OFN_FILEMUSTEXIST);return (save?GetSaveFileNameW(&o):GetOpenFileNameW(&o))?p:L"";}
+std::wstring Pick(HWND h,bool save){wchar_t p[32768]{};OPENFILENAMEW o{sizeof(o)};o.hwndOwner=h;o.lpstrFile=p;o.nMaxFile=32768;o.lpstrFilter=L"PDF files (*.pdf)\0*.pdf\0All files (*.*)\0*.*\0";o.nFilterIndex=1;o.Flags=OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR|(save?OFN_OVERWRITEPROMPT:OFN_FILEMUSTEXIST);return (save?GetSaveFileNameW(&o):GetOpenFileNameW(&o))?p:L"";}
 }
 bool App::Create(HINSTANCE i){instance_=i;WNDCLASSW c{};c.lpfnWndProc=WndProc;c.hInstance=i;c.lpszClassName=L"LeafPDFWindow";c.hCursor=LoadCursor(nullptr,IDC_ARROW);c.hbrBackground=(HBRUSH)(COLOR_WINDOW+1);RegisterClassW(&c);hwnd_=CreateWindowW(c.lpszClassName,L"LeafPDF - PDF Editor",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1120,760,nullptr,nullptr,i,this);return hwnd_!=nullptr;}
 LRESULT CALLBACK App::WndProc(HWND h,UINT m,WPARAM w,LPARAM l){App* s=(App*)GetWindowLongPtrW(h,GWLP_USERDATA);if(m==WM_NCCREATE){s=(App*)((CREATESTRUCTW*)l)->lpCreateParams;SetWindowLongPtrW(h,GWLP_USERDATA,(LONG_PTR)s);}return s?s->Handle(m,w,l):DefWindowProcW(h,m,w,l);}
