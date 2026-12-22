@@ -1,4 +1,8 @@
 name: Build LeafPDF for Windows x64
+concurrency:
+  group: leafpdf-windows-build
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
@@ -15,7 +19,7 @@ jobs:
       - uses: lukka/get-cmake@latest
       - name: Install PDFium and qpdf
         shell: pwsh
-        run: ./scripts/setup-deps.ps1
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/scripts/setup-deps.ps1"
       - name: Configure
         run: cmake --preset vs2022-x64-release
       - name: Build
